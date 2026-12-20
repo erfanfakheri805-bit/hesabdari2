@@ -1,1 +1,127 @@
+name: build
 
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-package:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Verify SQLite guards (plain SQL, independent of .NET)
+        run: python scripts/verify-sqlite-guards.py
+
+      - name: Static checks (advisory; a stand-in for a compiler, never blocks)
+        continue-on-error: true
+        run: python scripts/static-checks.py
+
+      - name: Restore
+        run: dotnet restore AccountingERP.sln
+
+      - name: Build
+        run: dotnet build AccountingERP.sln -c Release --no-restore
+
+      - name: Test (the build fails if any test fails)
+        run: dotnet test AccountingERP.sln -c Release --no-build --logger "trx;LogFileName=test-results.trx" --results-directory TestResults
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults
+
+      - name: Publish (win-x64, self-contained, ReadyToRun for a fast start on weak computers)
+        shell: pwsh
+        run: |
+          $project = "src/AccountingERP.Presentation.Wpf/AccountingERP.Presentation.Wpf.csproj"
+          dotnet publish $project -c Release -r win-x64 --self-contained true -p:PublishReadyToRun=true -p:DebugType=none -p:DebugSymbols=false -o publish/win-x64
+          if ($LASTEXITCODE -ne 0) {
+            Write-Warning "ReadyToRun publishing failed; publishing without it."
+            Remove-Item -Recurse -Force publish/win-x64 -ErrorAction SilentlyContinue
+            dotnet publish $project -c Release -r win-x64 --self-contained true -p:DebugType=none -p:DebugSymbols=false -o publish/win-x64
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+          Copy-Item assets/START-HERE-FA.txt publish/win-x64/
+
+      - name: Publish (win-x86, optional; lets the installer serve 32-bit Windows too)
+        id: x86
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $project = "src/AccountingERP.Presentation.Wpf/AccountingERP.Presentation.Wpf.csproj"
+          dotnet publish $project -c Release -r win-x86 --self-contained true -p:PublishReadyToRun=true -p:DebugType=none -p:DebugSymbols=false -o publish/win-x86
+          if ($LASTEXITCODE -ne 0) {
+            Write-Warning "ReadyToRun publishing (x86) failed; publishing without it."
+            Remove-Item -Recurse -Force publish/win-x86 -ErrorAction SilentlyContinue
+            dotnet publish $project -c Release -r win-x86 --self-contained true -p:DebugType=none -p:DebugSymbols=false -o publish/win-x86
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+          Copy-Item assets/START-HERE-FA.txt publish/win-x86/
+
+      - name: Installer (Inno Setup; optional, never blocks the portable package)
+        id: installer
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path Directory.Build.props -Pattern '<Version>([^<]+)</Version>').Matches[0].Groups[1].Value
+          $candidates = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe")
+          $iscc = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $iscc = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          }
+          if (-not $iscc) { throw "ISCC.exe (Inno Setup 6) was not found" }
+          $defines = @("/DAppVersion=$version")
+          if ("${{ steps.x86.outcome }}" -eq "success") { $defines += "/DHaveX86=1" }
+          New-Item -ItemType Directory -Force -Path artifacts | Out-Null
+          & $iscc @defines installer/AccountingERP.iss
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Package (portable zips)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path artifacts | Out-Null
+          Compress-Archive -Path publish/win-x64/* -DestinationPath artifacts/AccountingERP-Portable-x64.zip -Force
+          if ("${{ steps.x86.outcome }}" -eq "success") {
+            Compress-Archive -Path publish/win-x86/* -DestinationPath artifacts/AccountingERP-Portable-x86.zip -Force
+          }
+
+      - name: Installer and 32-bit status
+        if: always()
+        shell: pwsh
+        run: |
+          if ("${{ steps.installer.outcome }}" -ne "success") {
+            Write-Host "::warning title=Installer::The installer could not be built; the portable package is still produced. Send the log of the Installer step."
+          }
+          if ("${{ steps.x86.outcome }}" -ne "success") {
+            Write-Host "::warning title=32-bit build::The 32-bit (x86) build failed, so the installer supports 64-bit Windows only."
+          }
+
+      - name: Checksums
+        shell: pwsh
+        run: |
+          Set-Location artifacts
+          Get-ChildItem -File | Where-Object { $_.Name -ne 'SHA256SUMS.txt' } | ForEach-Object {
+            "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
+          } | Out-File -FilePath SHA256SUMS.txt -Encoding ascii
+
+      - name: Upload release files
+        uses: actions/upload-artifact@v4
+        with:
+          name: AccountingERP-Windows
+          path: artifacts/*
