@@ -1,0 +1,55 @@
+<UserControl x:Class="AccountingERP.Presentation.Wpf.Views.TrialBalanceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:AccountingERP.Presentation.Wpf.Views">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <StackPanel Margin="0,0,10,0" Width="150">
+                    <TextBlock Text="از تاریخ" Style="{StaticResource FieldLabel}" />
+                    <TextBox Text="{Binding FromText, UpdateSourceTrigger=PropertyChanged}" ToolTip="مثال: ۱۴۰۵/۰۱/۰۱ (خالی = از ابتدا)" />
+                </StackPanel>
+                <StackPanel Margin="0,0,10,0" Width="150">
+                    <TextBlock Text="تا تاریخ" Style="{StaticResource FieldLabel}" />
+                    <TextBox Text="{Binding ToText, UpdateSourceTrigger=PropertyChanged}" ToolTip="مثال: ۱۴۰۵/۱۲/۲۹ (خالی = تا انتها)" />
+                </StackPanel>
+                <Button Content="نمایش" Style="{StaticResource PrimaryButton}" Command="{Binding ShowCommand}" IsDefault="True" VerticalAlignment="Bottom" />
+                <Button Content="خروجی Excel (CSV)" Command="{Binding ExportCommand}" VerticalAlignment="Bottom" />
+            </StackPanel>
+        </StackPanel>
+        <views:ErrorBanner Grid.Row="1" />
+        <DataGrid Grid.Row="2" Style="{StaticResource GridStyle}" ItemsSource="{Binding Rows}">
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Row.Level}" Value="Group">
+                            <Setter Property="FontWeight" Value="Bold" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="کد" Binding="{Binding CodeText}" Width="90" />
+                <DataGridTextColumn Header="عنوان حساب" Binding="{Binding Title}" Width="*" />
+                <DataGridTextColumn Header="گردش بدهکار" Binding="{Binding DebitText}" Width="150" />
+                <DataGridTextColumn Header="گردش بستانکار" Binding="{Binding CreditText}" Width="150" />
+                <DataGridTextColumn Header="مانده بدهکار" Binding="{Binding DebitBalanceText}" Width="150" />
+                <DataGridTextColumn Header="مانده بستانکار" Binding="{Binding CreditBalanceText}" Width="150" />
+            </DataGrid.Columns>
+        </DataGrid>
+        <Border Grid.Row="3" Margin="0,8,0,0" Padding="12,8" Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="6">
+            <WrapPanel>
+                <TextBlock Margin="0,0,28,0"><Run Text="جمع بدهکار: " Foreground="{StaticResource MutedBrush}" /><Run Text="{Binding TotalDebitText, Mode=OneWay}" FontWeight="SemiBold" /></TextBlock>
+                <TextBlock Margin="0,0,28,0"><Run Text="جمع بستانکار: " Foreground="{StaticResource MutedBrush}" /><Run Text="{Binding TotalCreditText, Mode=OneWay}" FontWeight="SemiBold" /></TextBlock>
+                <TextBlock Text="{Binding StatusText}" Foreground="{StaticResource AccentBrush}" />
+            </WrapPanel>
+        </Border>
+    </Grid>
+</UserControl>

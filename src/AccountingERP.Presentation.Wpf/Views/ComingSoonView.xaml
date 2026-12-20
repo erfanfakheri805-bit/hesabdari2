@@ -1,0 +1,15 @@
+<UserControl x:Class="AccountingERP.Presentation.Wpf.Views.ComingSoonView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Style="{StaticResource Card}" HorizontalAlignment="Right" VerticalAlignment="Top" MaxWidth="680" Padding="30">
+        <StackPanel>
+            <Border Width="56" Height="56" CornerRadius="14" Background="{StaticResource WarningSoftBrush}" HorizontalAlignment="Right">
+                <Path Data="{StaticResource IconWarning}" Width="28" Height="28" Stretch="Uniform" FlowDirection="LeftToRight"
+                      HorizontalAlignment="Center" VerticalAlignment="Center" Fill="{StaticResource WarningBrush}" />
+            </Border>
+            <TextBlock Text="این بخش در نقشهٔ راه هست و هنوز ساخته نشده" Style="{StaticResource SectionTitle}" Margin="0,16,0,8" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding Description}" Style="{StaticResource MutedText}" LineHeight="24" />
+            <Button Content="دیدن نقشهٔ راه برنامه" Command="{Binding OpenRoadmapCommand}" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right" Margin="0,20,0,0" />
+        </StackPanel>
+    </Border>
+</UserControl>

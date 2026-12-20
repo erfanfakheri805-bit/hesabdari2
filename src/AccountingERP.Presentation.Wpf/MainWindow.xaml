@@ -1,0 +1,170 @@
+<Window x:Class="AccountingERP.Presentation.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:AccountingERP.Presentation.Wpf.Views"
+        Style="{StaticResource AppWindow}"
+        Title="{Binding WindowTitle}"
+        Width="1366" Height="800" MinWidth="1000" MinHeight="620"
+        WindowStartupLocation="CenterScreen">
+    <Window.InputBindings>
+        <KeyBinding Key="F1" Command="{Binding OpenHelpCommand}" />
+        <KeyBinding Key="Escape" Command="{Binding CloseMenuCommand}" />
+        <KeyBinding Key="W" Modifiers="Control" Command="{Binding CloseTabCommand}" />
+    </Window.InputBindings>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Top bar: brand, company and year, the groups of the big menu, tools -->
+        <Border Grid.Row="0" Background="{StaticResource TopBarBrush}" Padding="14,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="40" Height="40" CornerRadius="10" Background="{StaticResource AccentBrush}">
+                        <Path Data="{StaticResource IconChart}" Width="22" Height="22" Stretch="Uniform" FlowDirection="LeftToRight"
+                              HorizontalAlignment="Center" VerticalAlignment="Center" Fill="White" />
+                    </Border>
+                    <StackPanel Margin="12,0,26,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding CompanyName}" Foreground="White" FontWeight="SemiBold" FontSize="15" />
+                        <TextBlock Text="{Binding FiscalYearText}" Foreground="{StaticResource TopBarTextBrush}" FontSize="11.5" />
+                    </StackPanel>
+                </StackPanel>
+
+                <ItemsControl Grid.Column="1" ItemsSource="{Binding NavGroups}" VerticalAlignment="Center"
+                              Visibility="{Binding IsNavigationVisible, Converter={StaticResource BoolToVisibility}}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource TopMenuButton}"
+                                    Command="{Binding DataContext.ToggleGroupCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                    CommandParameter="{Binding}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center"
+                            Visibility="{Binding IsNavigationVisible, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock Text="{Binding TodayText}" Foreground="{StaticResource TopBarTextBrush}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <Button Style="{StaticResource TopIconButton}" Command="{Binding OpenHelpCommand}" ToolTip="راهنما و آموزش (F1)">
+                        <Path Data="{StaticResource IconHelp}" Width="20" Height="20" Stretch="Uniform" FlowDirection="LeftToRight" Fill="{StaticResource TopBarTextBrush}" />
+                    </Button>
+                    <Button Style="{StaticResource TopIconButton}" Command="{Binding OpenSettingsCommand}" ToolTip="تنظیمات">
+                        <Path Data="{StaticResource IconSettings}" Width="20" Height="20" Stretch="Uniform" FlowDirection="LeftToRight" Fill="{StaticResource TopBarTextBrush}" />
+                    </Button>
+                    <Button Style="{StaticResource TopIconButton}" Command="{Binding ExitCommand}" ToolTip="خروج از برنامه">
+                        <Path Data="{StaticResource IconClose}" Width="14" Height="14" Stretch="Uniform" FlowDirection="LeftToRight" Fill="{StaticResource TopBarTextBrush}" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Work area: first-run screens, or the open tabs -->
+        <Grid Grid.Row="1">
+            <TextBlock Text="در حال بارگذاری..." Style="{StaticResource MutedText}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}" />
+            <ContentControl Content="{Binding CurrentView}" Margin="28"
+                            Visibility="{Binding IsNavigationVisible, Converter={StaticResource InverseBoolToVisibility}}" />
+
+            <TabControl Style="{StaticResource WorkspaceTabControl}" ItemContainerStyle="{StaticResource WorkspaceTabItem}"
+                        ItemsSource="{Binding Tabs}" SelectedItem="{Binding SelectedTab, Mode=TwoWay}"
+                        Visibility="{Binding IsNavigationVisible, Converter={StaticResource BoolToVisibility}}">
+                <TabControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{Binding Icon}" Style="{StaticResource Icon}" Width="14" Height="14" />
+                            <TextBlock Text="{Binding Title}" Margin="8,0,0,0" VerticalAlignment="Center" />
+                            <Button Style="{StaticResource TabCloseButton}" Command="{Binding CloseCommand}"
+                                    Visibility="{Binding CanClose, Converter={StaticResource BoolToVisibility}}" ToolTip="بستن (Ctrl+W)" />
+                        </StackPanel>
+                    </DataTemplate>
+                </TabControl.ItemTemplate>
+                <TabControl.ContentTemplate>
+                    <DataTemplate>
+                        <DockPanel Margin="22,16,22,12" LastChildFill="True">
+                            <Grid DockPanel.Dock="Top" Margin="0,0,0,12" Visibility="{Binding Content.PageTitle, Converter={StaticResource NotEmptyToVisible}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{Binding Content.PageTitle}" FontSize="22" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding Content.PageSubtitle}" Style="{StaticResource MutedText}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <Button Grid.Column="1" Style="{StaticResource GhostButton}" VerticalAlignment="Top"
+                                        Command="{Binding DataContext.OpenHelpCommand, RelativeSource={RelativeSource AncestorType=Window}}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Path Data="{StaticResource IconHelp}" Style="{StaticResource Icon}" />
+                                        <TextBlock Text="راهنمای این صفحه" Margin="6,0,0,0" />
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                            <ContentControl Content="{Binding Content}" />
+                        </DockPanel>
+                    </DataTemplate>
+                </TabControl.ContentTemplate>
+            </TabControl>
+
+            <views:ErrorBanner VerticalAlignment="Top" Margin="22,8,22,0" />
+
+            <!-- The big menu: every group lists all its sections at once, like the menus of older accounting programs but in one panel -->
+            <Grid Visibility="{Binding IsMenuOpen, Converter={StaticResource BoolToVisibility}}">
+                <Rectangle Fill="{StaticResource ScrimBrush}">
+                    <Rectangle.InputBindings>
+                        <MouseBinding MouseAction="LeftClick" Command="{Binding CloseMenuCommand}" />
+                    </Rectangle.InputBindings>
+                </Rectangle>
+                <Border VerticalAlignment="Top" HorizontalAlignment="Center" MaxWidth="1180" Margin="24,0"
+                        Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1,0,1,1"
+                        CornerRadius="0,0,14,14" Padding="20,16,20,10">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="620">
+                        <ItemsControl ItemsSource="{Binding OpenGroup.Sections}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Width="272" Margin="0,0,14,14">
+                                        <TextBlock Text="{Binding Title}" Style="{StaticResource MenuSectionTitle}" />
+                                        <ItemsControl ItemsSource="{Binding Items}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Button Style="{StaticResource MenuItemButton}"
+                                                            Command="{Binding DataContext.OpenCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                            CommandParameter="{Binding}" />
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Status bar -->
+        <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="14,5">
+            <DockPanel LastChildFill="False">
+                <TextBlock DockPanel.Dock="Right" Text="{Binding StatusText}" Margin="0,0,18,0" />
+                <TextBlock DockPanel.Dock="Right" Text="{Binding UserName}" Style="{StaticResource MutedText}" Margin="0,0,18,0" />
+                <TextBlock DockPanel.Dock="Left" Text="{Binding VersionText}" Style="{StaticResource MutedText}" />
+                <TextBlock DockPanel.Dock="Left" Text="{Binding PerformanceText}" Style="{StaticResource MutedText}" Margin="0,0,18,0" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>
