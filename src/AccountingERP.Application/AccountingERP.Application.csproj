@@ -1,1 +1,10 @@
-
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>AccountingERP.Application</RootNamespace>
+    <AssemblyName>AccountingERP.Application</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AccountingERP.Domain\AccountingERP.Domain.csproj" />
+    <ProjectReference Include="..\AccountingERP.Shared\AccountingERP.Shared.csproj" />
+  </ItemGroup>
+</Project>
