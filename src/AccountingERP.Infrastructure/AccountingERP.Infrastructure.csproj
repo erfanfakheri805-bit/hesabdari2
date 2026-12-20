@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>AccountingERP.Infrastructure</RootNamespace>
+    <AssemblyName>AccountingERP.Infrastructure</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AccountingERP.Application\AccountingERP.Application.csproj" />
+    <ProjectReference Include="..\AccountingERP.Domain\AccountingERP.Domain.csproj" />
+    <ProjectReference Include="..\AccountingERP.Shared\AccountingERP.Shared.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Single source of truth for the database guards; also documented under /database. -->
+    <EmbeddedResource Include="..\..\database\sqlite-guards.sql" LogicalName="sqlite-guards.sql" />
+    <EmbeddedResource Include="..\..\database\schema-additions.sql" LogicalName="schema-additions.sql" />
+  </ItemGroup>
+</Project>
