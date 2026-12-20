@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>AccountingERP.IntegrationTests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AccountingERP.Infrastructure\AccountingERP.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\AccountingERP.Application\AccountingERP.Application.csproj" />
+    <ProjectReference Include="..\..\src\AccountingERP.Domain\AccountingERP.Domain.csproj" />
+    <ProjectReference Include="..\..\src\AccountingERP.Shared\AccountingERP.Shared.csproj" />
+  </ItemGroup>
+</Project>

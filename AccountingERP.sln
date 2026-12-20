@@ -1,0 +1,58 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AccountingERP.Shared", "src\AccountingERP.Shared\AccountingERP.Shared.csproj", "{A6A543BA-F346-5CC7-B4B9-514B4A959BF6}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AccountingERP.Domain", "src\AccountingERP.Domain\AccountingERP.Domain.csproj", "{ABC1FFA7-93F3-5805-9CA7-A76C35CF56E1}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AccountingERP.Application", "src\AccountingERP.Application\AccountingERP.Application.csproj", "{EF136446-4434-5A17-9372-3E9ECCBDCBE8}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AccountingERP.Infrastructure", "src\AccountingERP.Infrastructure\AccountingERP.Infrastructure.csproj", "{995F9F24-24CD-5C11-9055-523905BCD2B9}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AccountingERP.Presentation.Wpf", "src\AccountingERP.Presentation.Wpf\AccountingERP.Presentation.Wpf.csproj", "{5AC9705E-AC3F-5517-918C-2901914471B0}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AccountingERP.UnitTests", "tests\AccountingERP.UnitTests\AccountingERP.UnitTests.csproj", "{FF13E1B7-6565-5C13-8DDD-41D7A50FB173}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AccountingERP.IntegrationTests", "tests\AccountingERP.IntegrationTests\AccountingERP.IntegrationTests.csproj", "{4B80EC73-00CC-5154-9489-CDCCDD0DB0EE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A6A543BA-F346-5CC7-B4B9-514B4A959BF6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A6A543BA-F346-5CC7-B4B9-514B4A959BF6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A6A543BA-F346-5CC7-B4B9-514B4A959BF6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A6A543BA-F346-5CC7-B4B9-514B4A959BF6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{ABC1FFA7-93F3-5805-9CA7-A76C35CF56E1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ABC1FFA7-93F3-5805-9CA7-A76C35CF56E1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ABC1FFA7-93F3-5805-9CA7-A76C35CF56E1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ABC1FFA7-93F3-5805-9CA7-A76C35CF56E1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EF136446-4434-5A17-9372-3E9ECCBDCBE8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EF136446-4434-5A17-9372-3E9ECCBDCBE8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EF136446-4434-5A17-9372-3E9ECCBDCBE8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EF136446-4434-5A17-9372-3E9ECCBDCBE8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{995F9F24-24CD-5C11-9055-523905BCD2B9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{995F9F24-24CD-5C11-9055-523905BCD2B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{995F9F24-24CD-5C11-9055-523905BCD2B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{995F9F24-24CD-5C11-9055-523905BCD2B9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5AC9705E-AC3F-5517-918C-2901914471B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5AC9705E-AC3F-5517-918C-2901914471B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5AC9705E-AC3F-5517-918C-2901914471B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5AC9705E-AC3F-5517-918C-2901914471B0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FF13E1B7-6565-5C13-8DDD-41D7A50FB173}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FF13E1B7-6565-5C13-8DDD-41D7A50FB173}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FF13E1B7-6565-5C13-8DDD-41D7A50FB173}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FF13E1B7-6565-5C13-8DDD-41D7A50FB173}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4B80EC73-00CC-5154-9489-CDCCDD0DB0EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4B80EC73-00CC-5154-9489-CDCCDD0DB0EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4B80EC73-00CC-5154-9489-CDCCDD0DB0EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4B80EC73-00CC-5154-9489-CDCCDD0DB0EE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
