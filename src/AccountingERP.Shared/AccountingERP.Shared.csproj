@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>AccountingERP.Shared</RootNamespace>
+    <AssemblyName>AccountingERP.Shared</AssemblyName>
+  </PropertyGroup>
+</Project>
